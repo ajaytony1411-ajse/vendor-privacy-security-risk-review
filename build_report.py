@@ -37,7 +37,7 @@ SECTIONS = [
     "Evidence gaps",
     "Questions for the vendor",
     "Contract safeguards",
-    "Follow-up actions",
+    "Follow up actions",
     "Appendix: rating scale and documents reviewed",
 ]
 
@@ -258,8 +258,8 @@ def executive_summary(doc):
     overall = D.overall_rating()
     para(doc, "{} plans to use {} to manage rotas and contact records for about 200 "
               "volunteers. The overall risk rating is {}, so the recommendation is: {}. "
-              "The service is sound in places: encryption is well evidenced and data is "
-              "hosted in the UK. The weaknesses are in who can reach the data, where some "
+              "The service is sound in places: encryption is its best evidenced control and "
+              "data is hosted in the UK. The weaknesses are in who can reach the data, where some "
               "of it goes, and what the contract promises."
          .format(D.CLIENT["name"], D.VENDOR["name"], overall, D.recommendation().lower()))
     para(doc, "Top three risks", bold=True, color=SLATE, space_after=4)
@@ -270,11 +270,11 @@ def executive_summary(doc):
                       aligns=(None, None, WD_ALIGN_PARAGRAPH.CENTER, None))
         rating_cell(row.cells[3], D.rating_for(s))
     para(doc, "", space_after=4)
-    para(doc, "Conditions before signing: safeguards C01 to C08 agreed in the contract, "
+    para(doc, "Conditions before signing: safeguards {} agreed in the contract, "
               "answers to the vendor questions, and actions A03 to A06 complete before go "
               "live. Counts: {} risks, {} evidence gaps, {} questions, {} safeguards, {} "
-              "actions.".format(len(D.RISKS), len(D.GAPS), len(D.QUESTIONS),
-                                len(D.SAFEGUARDS), len(D.ACTIONS)))
+              "actions.".format(D.id_range(D.SAFEGUARDS), len(D.RISKS), len(D.GAPS),
+                                len(D.QUESTIONS), len(D.SAFEGUARDS), len(D.ACTIONS)))
 
 
 def scope_and_method(doc):
@@ -369,8 +369,11 @@ def questions(doc):
 
 def safeguards(doc):
     heading(doc, SECTIONS[9])
+    minimum = [c["id"] for c in D.SAFEGUARDS if c["basis"] == "Article 28 minimum"]
+    further = [c["id"] for c in D.SAFEGUARDS if c["basis"] == "Goes further"]
     para(doc, "Clauses Harbourside should require in the contract and data processing "
-              "agreement, in addition to the Article 28(3) minimum.")
+              "agreement. {} cover the Article 28 minimum, written to Harbourside's needs; "
+              "{} go further.".format(ids(minimum), ids(further)))
     widths = [1.2, 3.4, 10.0, 2.4]
     t = make_table(doc, ["ID", "Clause", "Requirement", "Covers"], widths)
     for i, c in enumerate(D.SAFEGUARDS):

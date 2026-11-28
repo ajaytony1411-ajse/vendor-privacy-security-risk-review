@@ -55,6 +55,35 @@ def test_validate_rejects_untreated_risk(monkeypatch):
         D.validate()
 
 
+def test_validate_rejects_wrong_id_type(monkeypatch):
+    cs = copy.deepcopy(D.SAFEGUARDS)
+    cs[0]["risks"] = cs[0]["risks"] + ["G01"]
+    monkeypatch.setattr(D, "SAFEGUARDS", cs)
+    with pytest.raises(ValueError, match="G01"):
+        D.validate()
+
+
+def test_validate_rejects_missing_status(monkeypatch):
+    rows = copy.deepcopy(D.ACCESS)
+    del rows[0]["status"]
+    monkeypatch.setattr(D, "ACCESS", rows)
+    with pytest.raises(ValueError, match="status"):
+        D.validate()
+
+
+def test_id_range_follows_data():
+    assert D.id_range(D.QUESTIONS) == "Q01 to Q{:02d}".format(len(D.QUESTIONS))
+    assert D.id_range(D.QUESTIONS) in D.ACTIONS[0]["action"]
+    assert D.id_range(D.SAFEGUARDS) in [a for a in D.ACTIONS if a["id"] == "A02"][0]["action"]
+
+
+def test_signing_decision_precedes_go_live():
+    from datetime import datetime
+    due = {a["id"]: datetime.strptime(a["due"], "%d %b %Y") for a in D.ACTIONS}
+    assert due["A10"] < due["A02"]
+    assert due["A07"] <= due["A04"]
+
+
 def test_every_risk_is_treated():
     treated = {r for c in D.SAFEGUARDS for r in c["risks"]} | \
               {i for a in D.ACTIONS for i in a["clears"]}

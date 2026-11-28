@@ -37,5 +37,29 @@ def test_fictional_label(doc):
     assert "fictional" in _text(doc).lower()
 
 
+def test_safeguard_intro_names_article_28_minimum(doc):
+    text = _text(doc)
+    assert "in addition to the Article 28(3) minimum" not in text
+    minimum = [c["id"] for c in D.SAFEGUARDS if c["basis"] == "Article 28 minimum"]
+    assert minimum and all(i in text for i in minimum)
+
+
+def test_readme_counts_match_data():
+    import os
+    readme = open(os.path.join(os.path.dirname(B.OUT), "README.md"), encoding="utf-8").read()
+    ratings = [D.rating_for(D.score(r)) for r in D.RISKS]
+    assert "| Risks scored | {} ({} High, {} Moderate) |".format(
+        len(D.RISKS), ratings.count("High"), ratings.count("Moderate")) in readme
+    for label, rows in (("Evidence gaps", D.GAPS), ("Questions for the vendor", D.QUESTIONS),
+                        ("Contract safeguards", D.SAFEGUARDS),
+                        ("Follow up actions with owners", D.ACTIONS)):
+        assert "| {} | {} |".format(label, len(rows)) in readme
+    assert "Overall risk rating: {}".format(D.overall_rating()) in readme
+
+
+def test_no_hyphenated_headings():
+    assert not any("-" in s for s in B.SECTIONS)
+
+
 def test_report_word_count_within_limit(doc):
     assert len(_text(doc).split()) <= 3800

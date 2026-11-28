@@ -1,12 +1,13 @@
 # Vendor Privacy and Security Risk Review: Rotaline Ltd
 
-A short, pre-contract third party risk review: the kind of assessment a small organisation
-should run before it hands personal data to a software vendor.
+A short third party risk review, done before signing: the kind of assessment a small
+organisation should run before it hands personal data to a software vendor.
 
 > **Fictional scenario.** Harbourside Community Aid and Rotaline Ltd are invented. Any
 > resemblance to a real company is unintended.
 
-**Report:** [`Rotaline_Vendor_Risk_Review.docx`](Rotaline_Vendor_Risk_Review.docx) (7 pages)
+**Report:** [PDF](Rotaline_Vendor_Risk_Review.pdf) (7 pages, viewable on GitHub) ·
+[Word](Rotaline_Vendor_Risk_Review.docx)
 
 ## The scenario
 
@@ -27,12 +28,12 @@ This review is the next step in that story: checking a new supplier before signi
 |---|---|
 | Risks scored | 9 (5 High, 4 Moderate) |
 | Evidence gaps | 6 |
-| Questions for the vendor | 13 |
+| Questions for the vendor | 14 |
 | Contract safeguards | 8 |
-| Follow-up actions with owners | 10 |
+| Follow up actions with owners | 10 |
 
-The vendor is not all bad. Encryption is well evidenced and hosting is in the UK, and the
-report says so. The problems are in who can reach the data (support staff can open any
+The vendor is not all bad. Encryption is its best evidenced control and hosting is in the
+UK, and the report says so. The problems are in who can reach the data (support staff can open any
 customer account without approval), where some of it goes (a US analytics provider with no
 stated transfer mechanism), and what the contract promises (no breach notice deadline, no
 deletion timescale).
@@ -61,11 +62,12 @@ Every item carries an ID, and each one points to the next. One example chain:
 8. Evidence gaps
 9. Questions for the vendor
 10. Contract safeguards
-11. Follow-up actions with owners and dates
+11. Follow up actions with owners and dates
 12. Appendix: rating scale and documents reviewed
 
-Mapped to UK GDPR Articles 28 and 32 and Chapter V, the Data Protection Act 2018,
-ISO/IEC 27001:2022 Annex A 5.19 to 5.22, and Cyber Essentials.
+Mapped to UK GDPR Articles 9, 10, 28, 32 and 33 and Chapter V, the Data Protection Act
+2018 (with Data (Use and Access) Act 2025 amendments where in force), PECR,
+ISO/IEC 27001:2022 Annex A 5.19 to 5.23, and Cyber Essentials.
 
 ## How it is built
 
@@ -78,7 +80,7 @@ it cannot drift from the detail.
 ```
 pip install python-docx pytest
 python build_report.py     # writes Rotaline_Vendor_Risk_Review.docx
-python -m pytest           # 14 tests
+python -m pytest           # checks the data, the report and this README's counts
 ```
 
 Designed and published 2026.

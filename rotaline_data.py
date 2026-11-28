@@ -28,7 +28,7 @@ REVIEW = {
     "ref": "VRR-2026-01",
     "date": "28 November 2026",
     "reviewer": "Ajay Tony",
-    "scope": "Pre-contract review of Rotaline's handling of Harbourside personal data: "
+    "scope": "Review, before signing, of Rotaline's handling of Harbourside personal data: "
              "what data it holds, where, who can access it, which subprocessors receive "
              "it, and what the draft contract commits Rotaline to.",
     "method": "Desk review of the documents Rotaline supplied, a completed security "
@@ -52,8 +52,10 @@ DOCUMENTS = [
 FRAMEWORKS = [
     "UK GDPR Article 28 (processors), Article 32 (security of processing) and "
     "Chapter V (international transfers)",
-    "Data Protection Act 2018",
-    "ISO/IEC 27001:2022 Annex A 5.19 to 5.22 (supplier relationships)",
+    "Data Protection Act 2018, and the Data (Use and Access) Act 2025 amendments to UK "
+    "GDPR and PECR where in force",
+    "Privacy and Electronic Communications Regulations 2003 (PECR) Regulation 6",
+    "ISO/IEC 27001:2022 Annex A 5.19 to 5.23 (supplier relationships and cloud services)",
     "Cyber Essentials (access control and secure configuration)",
 ]
 
@@ -73,7 +75,8 @@ DATA_HANDLING = [
      "status": "Adequate"},
     {"area": "Encryption",
      "finding": "TLS 1.2 or higher in transit and AES 256 at rest, with keys held in the "
-                "cloud provider's key management service. Evidenced in the SOC 2 report.",
+                "cloud provider's key management service. Tested in the SOC 2 report to "
+                "June 2025, and Rotaline confirms no change since.",
      "status": "Adequate"},
     {"area": "Retention",
      "finding": "Customers can set retention periods, but the default keeps records "
@@ -141,42 +144,46 @@ RISKS = [
      "description": "Rotaline support staff can view any volunteer record without "
                     "Harbourside's approval, and Harbourside cannot see when they do.",
      "likelihood": 4, "impact": 4, "refs": ["G03"],
-     "mapping": "UK GDPR Art. 28(3)(b), Art. 32; ISO 27001 A 5.20"},
+     "mapping": "UK GDPR Art. 28(3)(a) and (b), Art. 32; ISO 27001 A 5.20"},
     {"id": "R02", "title": "Undocumented transfer to a US analytics provider",
      "description": "User identifiers go to a US analytics provider with no stated "
-                    "transfer mechanism, so the transfer may not meet UK GDPR Chapter V.",
+                    "transfer mechanism. Rotaline may also use the analytics for its own "
+                    "purposes, and the in-app tracking may need consent.",
      "likelihood": 4, "impact": 3, "refs": ["G02"],
-     "mapping": "UK GDPR Chapter V, Art. 28(2) and (4)"},
+     "mapping": "UK GDPR Chapter V, Art. 28(2) and (4); PECR Reg. 6"},
     {"id": "R03", "title": "Sensitive data in an unrestricted notes field",
      "description": "Health needs and DBS status would sit in a free text field every "
-                    "coordinator can read, with no Article 9 or 10 condition recorded.",
+                    "coordinator can read, with no Article 9 or 10 condition or "
+                    "appropriate policy document recorded.",
      "likelihood": 4, "impact": 4, "refs": [],
-     "mapping": "UK GDPR Art. 5(1)(c), Art. 9, Art. 10; DPA 2018 Sch. 1"},
+     "mapping": "UK GDPR Art. 5(1)(c), Art. 9, Art. 10; DPA 2018 Sch. 1 para 18"},
     {"id": "R04", "title": "Account takeover without enforced MFA",
      "description": "Coordinator accounts protected by password only could be taken over "
                     "through phishing or reused passwords, exposing all volunteer records.",
      "likelihood": 3, "impact": 4, "refs": ["G06"],
      "mapping": "UK GDPR Art. 32; Cyber Essentials access control"},
     {"id": "R05", "title": "Late breach notification",
-     "description": "\"Without undue delay\" gives no hour figure, which puts Harbourside's "
-                    "72 hour deadline to report to the ICO at risk.",
+     "description": "Article 33(2) only requires \"without undue delay\". With no hour "
+                    "figure in the contract, Harbourside cannot plan around its own 72 hour "
+                    "deadline to report to the ICO.",
      "likelihood": 3, "impact": 4, "refs": ["G04"],
-     "mapping": "UK GDPR Art. 28(3)(f), Art. 33"},
+     "mapping": "UK GDPR Art. 28(3)(f), Art. 33(1) and (2)"},
     {"id": "R06", "title": "Out of date security assurance",
-     "description": "The SOC 2 report ended in June 2025 and there is no bridge letter or "
-                    "ISO 27001 certificate, so current controls are unevidenced.",
+     "description": "The SOC 2 report ended in June 2025, the next one is overdue, and there "
+                    "is no ISO 27001 certificate, so controls since then are not "
+                    "independently evidenced.",
      "likelihood": 3, "impact": 3, "refs": ["G01", "G06"],
-     "mapping": "ISO 27001 A 5.19, A 5.22"},
+     "mapping": "ISO 27001 A 5.19, A 5.22, A 5.23"},
     {"id": "R07", "title": "Data kept after the contract ends",
      "description": "With deletion only \"on request\" and backups unclear, volunteer data "
                     "may outlive the contract.",
      "likelihood": 3, "impact": 3, "refs": ["G05"],
      "mapping": "UK GDPR Art. 5(1)(e), Art. 28(3)(g)"},
     {"id": "R08", "title": "Sensitive detail in SMS messages",
-     "description": "Reminder text sent through the SMS provider could reveal that a person "
-                    "volunteers at, or uses, a food bank or homelessness service.",
+     "description": "Reminder text passed to the SMS provider and shown on phone lock "
+                    "screens could reveal more than the shift time and place.",
      "likelihood": 2, "impact": 3, "refs": [],
-     "mapping": "UK GDPR Art. 5(1)(f), Art. 28(2)"},
+     "mapping": "UK GDPR Art. 5(1)(c), Art. 5(1)(f), Art. 25"},
     {"id": "R09", "title": "Volunteer data copied into support tickets",
      "description": "Records pasted into tickets would sit in a US support platform outside "
                     "Harbourside's retention settings.",
@@ -186,12 +193,14 @@ RISKS = [
 
 # ----------------------------------------------------------- evidence gaps --
 GAPS = [
-    {"id": "G01", "requested": "Current SOC 2 Type II report or bridge letter",
-     "received": "Report for July 2024 to June 2025 only",
-     "why": "Controls after June 2025 are not evidenced.", "risks": ["R06"]},
+    {"id": "G01", "requested": "SOC 2 Type II report for the most recent period",
+     "received": "Report for July 2024 to June 2025 only; the July 2025 to June 2026 "
+                 "report was not supplied",
+     "why": "Controls after June 2025 are not independently evidenced.", "risks": ["R06"]},
     {"id": "G02", "requested": "Transfer mechanism for each subprocessor outside the UK and EEA",
      "received": "\"Not stated\" for the analytics provider",
-     "why": "A transfer without a mechanism is unlawful for Harbourside as controller.",
+     "why": "Without a mechanism the transfer may be unlawful, and Harbourside remains "
+            "accountable as controller.",
      "risks": ["R02"]},
     {"id": "G03", "requested": "Support access policy and a sample of support access logs",
      "received": "Policy summary; logs \"available on request\" but not supplied",
@@ -211,13 +220,14 @@ GAPS = [
 
 # ---------------------------------------------------------------- questions --
 QUESTIONS = [
-    {"id": "Q01", "text": "Please send a bridge letter covering July 2025 to date, and the "
-                          "date your next SOC 2 Type II report is due.", "links": ["G01", "R06"]},
+    {"id": "Q01", "text": "Please send your SOC 2 Type II report for July 2025 to June 2026, "
+                          "or explain why it is not available and when it will be.",
+     "links": ["G01", "R06"]},
     {"id": "Q02", "text": "Do you plan to certify to ISO/IEC 27001? If so, what scope and "
                           "by when?", "links": ["R06"]},
     {"id": "Q03", "text": "What data does the analytics provider receive, which transfer "
-                          "mechanism covers it, and can analytics be switched off for our "
-                          "account?", "links": ["G02", "R02"]},
+                          "mechanism covers it, do you use it for your own purposes, and can "
+                          "analytics be switched off for our account?", "links": ["G02", "R02"]},
     {"id": "Q04", "text": "How much notice do you give before adding or changing a "
                           "subprocessor, and can we object?", "links": ["R02", "R08", "R09"]},
     {"id": "Q05", "text": "How is support access to a customer account approved, and can we "
@@ -239,44 +249,58 @@ QUESTIONS = [
                           "long are tickets kept?", "links": ["R09"]},
     {"id": "Q13", "text": "Please share the latest penetration test summary, its date, and "
                           "the status of any high or critical findings.", "links": ["G06", "R04"]},
+    {"id": "Q14", "text": "Do you hold Cyber Essentials or Cyber Essentials Plus? Please send "
+                          "the current certificate.", "links": ["R04", "R06"]},
 ]
 
 # ------------------------------------------------------ contract safeguards --
 SAFEGUARDS = [
     {"id": "C01", "clause": "Processing on instructions",
      "requirement": "Process Harbourside data only on documented instructions; staff with "
-                    "access bound by confidentiality.", "risks": ["R01", "R03"]},
+                    "access bound by confidentiality.", "risks": ["R01", "R03"],
+     "basis": "Article 28 minimum"},
     {"id": "C02", "clause": "Subprocessors",
      "requirement": "Current list annexed; 30 days' written notice of changes with a right "
-                    "to object; equivalent terms flowed down.", "risks": ["R02", "R08", "R09"]},
+                    "to object; equivalent terms flowed down.", "risks": ["R02", "R08", "R09"],
+     "basis": "Article 28 minimum"},
     {"id": "C03", "clause": "International transfers",
      "requirement": "No transfer outside the UK or EEA without an IDTA, the UK Addendum or "
                     "an adequacy route, plus a transfer risk assessment on request.",
-     "risks": ["R02", "R09"]},
+     "risks": ["R02", "R09"], "basis": "Goes further"},
     {"id": "C04", "clause": "Breach notification",
      "requirement": "Notify Harbourside within 24 hours of becoming aware, with the "
-                    "information listed in Article 33(3).", "risks": ["R05"]},
+                    "information listed in Article 33(3).", "risks": ["R05"],
+     "basis": "Goes further"},
     {"id": "C05", "clause": "Security measures schedule",
      "requirement": "Encryption as described, MFA that customers can enforce, annual "
-                    "independent penetration test.", "risks": ["R04"]},
+                    "independent penetration test.", "risks": ["R04"],
+     "basis": "Goes further"},
     {"id": "C06", "clause": "Audit and assurance",
-     "requirement": "Annual SOC 2 Type II report or bridge letter; right to audit on "
-                    "reasonable notice.", "risks": ["R06"]},
+     "requirement": "Annual SOC 2 Type II report, with a bridge letter accepted only for a "
+                    "gap of up to 6 months; right to audit on reasonable notice.",
+     "risks": ["R06"], "basis": "Article 28 minimum"},
     {"id": "C07", "clause": "Return and deletion",
      "requirement": "Export in CSV within 30 days of exit; deletion, including backups, "
-                    "within 90 days; written confirmation.", "risks": ["R07"]},
+                    "within 90 days; written confirmation.", "risks": ["R07"],
+     "basis": "Article 28 minimum"},
     {"id": "C08", "clause": "Support access",
      "requirement": "Support access only with Harbourside approval each time, logged, with "
-                    "logs supplied within 5 working days of request.", "risks": ["R01", "R09"]},
+                    "logs supplied within 5 working days of request.", "risks": ["R01", "R09"],
+     "basis": "Goes further"},
 ]
+
+
+def id_range(rows):
+    return "{} to {}".format(rows[0]["id"], rows[-1]["id"])
 
 # --------------------------------------------------------- follow up actions --
 ACTIONS = [
-    {"id": "A01", "action": "Send questions Q01 to Q13 to Rotaline and chase answers.",
+    {"id": "A01", "action": "Send questions {} to Rotaline and chase answers. Each gap "
+                            "closes once answered.".format(id_range(QUESTIONS)),
      "owner": "Operations Manager", "due": "15 Jan 2027",
      "clears": ["G01", "G02", "G03", "G04", "G05", "G06"]},
-    {"id": "A02", "action": "Negotiate safeguards C01 to C08 into the contract and DPA "
-                            "before signing.",
+    {"id": "A02", "action": "Negotiate safeguards {} into the contract and DPA "
+                            "before signing.".format(id_range(SAFEGUARDS)),
      "owner": "Chief Executive", "due": "12 Feb 2027", "clears": ["R01", "R02", "R05", "R07"]},
     {"id": "A03", "action": "Require analytics to be switched off for Harbourside's account, "
                             "or complete a transfer risk assessment.",
@@ -284,24 +308,24 @@ ACTIONS = [
     {"id": "A04", "action": "Confirm MFA can be enforced and switch it on for every "
                             "coordinator and administrator at go live.",
      "owner": "Operations Manager", "due": "26 Feb 2027", "clears": ["R04"]},
-    {"id": "A05", "action": "Stop recording health details and DBS status in notes; record "
-                            "only \"check complete\" and keep details in the existing "
-                            "restricted file.",
+    {"id": "A05", "action": "Stop recording health details in notes. Record DBS status only "
+                            "as \"check complete\", still treated as criminal offence data, "
+                            "and write the appropriate policy document.",
      "owner": "Volunteer Coordinator", "due": "26 Feb 2027", "clears": ["R03"]},
     {"id": "A06", "action": "Complete a DPIA for the rota system before go live.",
      "owner": "Data Protection Lead", "due": "12 Feb 2027", "clears": ["R02", "R03"]},
     {"id": "A07", "action": "Add Rotaline's breach contact and the 24 hour clause to the "
                             "incident response plan.",
-     "owner": "Operations Manager", "due": "12 Mar 2027", "clears": ["R05"]},
+     "owner": "Operations Manager", "due": "26 Feb 2027", "clears": ["R05"]},
     {"id": "A08", "action": "Add Rotaline to the supplier register with an annual review "
-                            "and a yearly SOC 2 or bridge letter request.",
+                            "and a yearly SOC 2 Type II report request.",
      "owner": "Data Protection Lead", "due": "31 Mar 2027", "clears": ["R06"]},
     {"id": "A09", "action": "Write SMS templates that name only the shift time and site, "
                             "with no reference to the service.",
      "owner": "Volunteer Coordinator", "due": "26 Feb 2027", "clears": ["R08"]},
     {"id": "A10", "action": "Report the review outcome and conditions to the Finance and "
-                            "Risk Committee and record the decision.",
-     "owner": "Chief Executive", "due": "19 Mar 2027", "clears": []},
+                            "Risk Committee and record its decision before signing.",
+     "owner": "Chief Executive", "due": "5 Feb 2027", "clears": []},
 ]
 
 # ----------------------------------------------------------------- scoring --
@@ -367,16 +391,25 @@ def validate():
         for key in ("likelihood", "impact"):
             if not 1 <= r[key] <= 5:
                 raise ValueError(f"{r['id']} {key} {r[key]} is outside 1 to 5")
-    for rows, key in ((RISKS, "refs"), (GAPS, "risks"), (QUESTIONS, "links"),
-                      (SAFEGUARDS, "risks"), (ACTIONS, "clears")):
+    for rows, key, allowed in ((RISKS, "refs", "G"), (GAPS, "risks", "R"),
+                               (QUESTIONS, "links", "GR"), (SAFEGUARDS, "risks", "R"),
+                               (ACTIONS, "clears", "GR")):
         for row in rows:
             for ref in row[key]:
                 if ref not in known:
                     raise ValueError(f"{row['id']} points at unknown ID {ref}")
+                if ref[0] not in allowed:
+                    raise ValueError(f"{row['id']} {key} cannot point at {ref}")
+    for row in DATA_HANDLING + ACCESS:
+        if "status" not in row:
+            raise ValueError(f"{row.get('area', '?')} has no status")
     treated = {i for c in SAFEGUARDS for i in c["risks"]} | {i for a in ACTIONS for i in a["clears"]}
     for r in RISKS:
         if r["id"] not in treated:
             raise ValueError(f"{r['id']} has no safeguard or action")
-    for s in SUBPROCESSORS + DATA_HANDLING + ACCESS:
-        if "status" in s and s["status"] not in STATUS_SHADE:
+    for s in DATA_HANDLING + ACCESS:
+        if s["status"] not in STATUS_SHADE:
             raise ValueError(f"unknown status {s['status']}")
+    for c in SAFEGUARDS:
+        if c["basis"] not in ("Article 28 minimum", "Goes further"):
+            raise ValueError(f"{c['id']} has unknown basis {c['basis']}")
